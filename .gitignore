@@ -1,0 +1,69 @@
+# Python virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Python packaging/build
+build/
+dist/
+*.egg-info/
+.python-version
+
+# Node modules and frontend build output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+
+# Data caches and generated stores
+data/vector_store/
+data/*.npy
+data/*.faiss
+data/*.pkl
+data/*.cache
+data/*.db
+vector_store/
+*.npy
+*.faiss
+*.pkl
+*.cache
+
+# Local application/runtime files
+app/__pycache__/
+*.sqlite
+*.db
+*.sqlite3
+
+# IDE/editor files
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+*.secret
+openai_api_key.txt
+local_settings.py

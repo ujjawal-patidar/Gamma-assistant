@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal Knowledge Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 90vh;
+            max-height: 900px;
+        }
+
+        /* Auth View */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 60px 40px;
+            text-align: center;
+            height: 100%;
+        }
+
+        .auth-form {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .auth-form h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .auth-form p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .auth-toggle {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .auth-toggle a {
+            color: #667eea;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-toggle a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            display: none;
+            border-left: 4px solid #c33;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* Chat View */
+        .chat-view {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .user-info {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .btn-icon {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn-icon:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .main-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: #f8f9fa;
+            border-right: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            color: #333;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .upload-section {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+            display: none;
+        }
+
+        .upload-section.admin {
+            display: block;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 8px 12px;
+            background: #667eea;
+            color: white;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .file-input-label:hover {
+            background: #764ba2;
+        }
+
+        .chat-info {
+            font-size: 12px;
+            color: #666;
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            background: white;
+            overflow: hidden;
+        }
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding-right: 10px;
+        }
+
+        .messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .messages::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .messages::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+
+        .messages::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .message {
+            margin-bottom: 16px;
+            display: flex;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.ai {
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .message.user .message-content {
+            background: #667eea;
+            color: white;
+            border-radius: 18px 18px 4px 18px;
+        }
+
+        .message.ai .message-content {
+            background: #f0f0f0;
+            color: #333;
+            border-radius: 18px 18px 18px 4px;
+        }
+
+        .typing {
+            display: flex;
+            gap: 4px;
+            padding: 12px 16px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #999;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                opacity: 0.3;
+                transform: translateY(0);
+            }
+            30% {
+                opacity: 1;
+                transform: translateY(-8px);
+            }
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 24px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .input-area input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-area button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 24px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+            font-size: 14px;
+        }
+
+        .input-area button:hover {
+            transform: translateY(-2px);
+        }
+
+        .input-area button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            background: #efe;
+            color: #3c3;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            display: none;
+            border-left: 4px solid #3c3;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+                max-height: 150px;
+                flex-direction: row;
+                gap: 20px;
+            }
+
+            .message-content {
+                max-width: 100%;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Auth Container -->
+        <div class="auth-container" id="authContainer">
+            <div class="auth-form" id="authForm">
+                <h1 id="authTitle">Login</h1>
+                <p id="authSubtitle">Access your knowledge base</p>
+                
+                <div class="error-message" id="authError"></div>
+                <div class="success-message" id="authSuccess"></div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+                </div>
+
+                <button class="btn btn-primary" id="authButton" onclick="handleAuth()">Login</button>
+
+                <div class="auth-toggle">
+                    <span id="toggleText">Don't have an account? <a onclick="toggleAuthMode()">Sign up</a></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat View -->
+        <div class="chat-view" id="chatView">
+            <div class="header">
+                <h1>📚 Internal Knowledge Assistant</h1>
+                <div class="header-actions">
+                    <div class="user-info" id="userInfo"></div>
+                    <button class="btn-icon" id="uploadBtn" style="display: none;" onclick="document.getElementById('fileInput').click()">📁 Upload Doc</button>
+                    <button class="btn-icon" onclick="logout()">🚪 Logout</button>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="sidebar">
+                    <h3>📋 Admin Tools</h3>
+                    <div class="upload-section admin" id="uploadSection">
+                        <div class="file-input-wrapper">
+                            <label class="file-input-label" for="fileInput">Choose Document</label>
+                            <input type="file" id="fileInput" accept=".pdf,.txt,.docx" onchange="handleFileUpload(event)">
+                        </div>
+                        <div id="uploadStatus" style="margin-top: 10px; font-size: 12px; color: #666;"></div>
+                    </div>
+
+                    <div class="chat-info">
+                        <strong>💡 Tip:</strong> Ask questions about your uploaded documents. The AI will search through your knowledge base for relevant information.
+                    </div>
+                </div>
+
+                <div class="chat-container">
+                    <div class="messages" id="messagesContainer"></div>
+                    <div class="input-area">
+                        <input type="text" id="questionInput" placeholder="Ask me anything about your documents..." onkeypress="handleKeyPress(event)">
+                        <button id="sendBtn" onclick="askQuestion()" disabled>Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = "http://127.0.0.1:8000";
+        let currentUser = null;
+        let token = null;
+        let isAuthMode = "login";
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+            document.getElementById('questionInput').addEventListener('input', function() {
+                document.getElementById('sendBtn').disabled = this.value.trim() === '';
+            });
+        });
+
+        function checkLoginStatus() {
+            const savedToken = localStorage.getItem('token');
+            const savedUser = localStorage.getItem('currentUser');
+            const savedRole = localStorage.getItem('userRole');
+            
+            if (savedToken) {
+                token = savedToken;
+                currentUser = savedUser;
+                const role = savedRole;
+                showChatView(role);
+            }
+        }
+
+        function toggleAuthMode() {
+            isAuthMode = isAuthMode === "login" ? "signup" : "login";
+            const title = document.getElementById('authTitle');
+            const subtitle = document.getElementById('authSubtitle');
+            const toggle = document.getElementById('toggleText');
+            const button = document.getElementById('authButton');
+
+            if (isAuthMode === "signup") {
+                title.textContent = "Create Account";
+                subtitle.textContent = "Join the knowledge network";
+                button.textContent = "Sign Up";
+                toggle.innerHTML = 'Already have an account? <a onclick="toggleAuthMode()">Login</a>';
+            } else {
+                title.textContent = "Login";
+                subtitle.textContent = "Access your knowledge base";
+                button.textContent = "Login";
+                toggle.innerHTML = 'Don\'t have an account? <a onclick="toggleAuthMode()">Sign up</a>';
+            }
+
+            clearAuthMessages();
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        async function handleAuth() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('authError');
+            const successDiv = document.getElementById('authSuccess');
+
+            clearAuthMessages();
+
+            if (!username || !password) {
+                showAuthError('Please enter username and password');
+                return;
+            }
+
+            try {
+                let response;
+                if (isAuthMode === "login") {
+                    response = await fetch(`${API_BASE}/login?username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`, {
+                        method: 'POST'
+                    });
+                } else {
+                    response = await fetch(`${API_BASE}/signup?username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`, {
+                        method: 'POST'
+                    });
+                }
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showAuthError(data.detail || (isAuthMode === "login" ? "Invalid credentials" : "Username already exists"));
+                    return;
+                }
+
+                if (isAuthMode === "signup") {
+                    showAuthSuccess('Account created successfully! Logging in...');
+                    setTimeout(() => {
+                        isAuthMode = "login";
+                        toggleAuthMode();
+                    }, 1500);
+                } else {
+                    token = data.token;
+                    currentUser = username;
+                    localStorage.setItem('token', token);
+                    localStorage.setItem('currentUser', username);
+                    localStorage.setItem('userRole', data.role);
+                    showChatView(data.role);
+                }
+            } catch (error) {
+                showAuthError('Connection error: ' + error.message);
+            }
+        }
+
+        function showAuthError(message) {
+            const errorDiv = document.getElementById('authError');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+        }
+
+        function showAuthSuccess(message) {
+            const successDiv = document.getElementById('authSuccess');
+            successDiv.textContent = message;
+            successDiv.classList.add('show');
+        }
+
+        function clearAuthMessages() {
+            document.getElementById('authError').classList.remove('show');
+            document.getElementById('authSuccess').classList.remove('show');
+        }
+
+        function showChatView(role) {
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('chatView').style.display = 'flex';
+            document.getElementById('userInfo').textContent = `👤 ${currentUser} (${role})`;
+            
+            if (role === 'admin') {
+                document.getElementById('uploadSection').classList.add('admin');
+                document.getElementById('uploadBtn').style.display = 'inline-block';
+            }
+
+            // Add welcome message
+            addMessage("Hello! I'm your Knowledge Assistant. Ask me anything about the documents in our knowledge base. How can I help you today?", 'ai');
+        }
+
+        function addMessage(content, sender) {
+            const messagesContainer = document.getElementById('messagesContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = content;
+            
+            messageDiv.appendChild(contentDiv);
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTyping() {
+            const messagesContainer = document.getElementById('messagesContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message ai';
+            messageDiv.id = 'typingIndicator';
+            
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing';
+            typingDiv.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+            
+            messageDiv.appendChild(typingDiv);
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function removeTyping() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        async function askQuestion() {
+            const question = document.getElementById('questionInput').value.trim();
+            if (!question) return;
+
+            addMessage(question, 'user');
+            document.getElementById('questionInput').value = '';
+            document.getElementById('sendBtn').disabled = true;
+
+            showTyping();
+
+            try {
+                const response = await fetch(`${API_BASE}/ask?question=${encodeURIComponent(question)}&token=${encodeURIComponent(token)}`);
+                
+                if (response.status === 401) {
+                    logout();
+                    return;
+                }
+
+                if (!response.ok) {
+                    removeTyping();
+                    addMessage('Sorry, there was an error processing your question.', 'ai');
+                    return;
+                }
+
+                removeTyping();
+                
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let fullResponse = '';
+                let messageDiv = null;
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+
+                    const chunk = decoder.decode(value, { stream: true });
+                    fullResponse += chunk;
+
+                    if (!messageDiv) {
+                        const messagesContainer = document.getElementById('messagesContainer');
+                        messageDiv = document.createElement('div');
+                        messageDiv.className = 'message ai';
+                        
+                        const contentDiv = document.createElement('div');
+                        contentDiv.className = 'message-content';
+                        contentDiv.id = 'streamingContent';
+                        
+                        messageDiv.appendChild(contentDiv);
+                        messagesContainer.appendChild(messageDiv);
+                    }
+
+                    document.getElementById('streamingContent').textContent = fullResponse;
+                    document.getElementById('messagesContainer').scrollTop = document.getElementById('messagesContainer').scrollHeight;
+                }
+            } catch (error) {
+                removeTyping();
+                addMessage('Error: ' + error.message, 'ai');
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                askQuestion();
+            }
+        }
+
+        async function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('token', token);
+
+            const uploadStatus = document.getElementById('uploadStatus');
+            uploadStatus.textContent = '⏳ Uploading...';
+            uploadStatus.style.color = '#666';
+
+            try {
+                const response = await fetch(`${API_BASE}/upload?token=${encodeURIComponent(token)}`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    uploadStatus.textContent = '❌ Upload failed';
+                    uploadStatus.style.color = '#c33';
+                    return;
+                }
+
+                uploadStatus.textContent = `✅ ${file.name} uploaded successfully!`;
+                uploadStatus.style.color = '#3c3';
+                document.getElementById('fileInput').value = '';
+            } catch (error) {
+                uploadStatus.textContent = '❌ Error: ' + error.message;
+                uploadStatus.style.color = '#c33';
+            }
+        }
+
+        function logout() {
+            token = null;
+            currentUser = null;
+            localStorage.removeItem('token');
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('userRole');
+            
+            document.getElementById('chatView').style.display = 'none';
+            document.getElementById('authContainer').style.display = 'flex';
+            document.getElementById('messagesContainer').innerHTML = '';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            clearAuthMessages();
+            
+            if (isAuthMode === "signup") {
+                toggleAuthMode();
+            }
+        }
+    </script>
+</body>
+</html>

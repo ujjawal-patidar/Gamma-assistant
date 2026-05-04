@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Project-II Report - Internal Knowledge Assistant</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1in 0.9in 0.8in 0.9in;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #030712;
+      margin: 0;
+      padding: 32px 36px;
+      min-height: 100vh;
+    }
+    .report-container {
+      width: min(100%, 980px);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    body, .report-container {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      color: #f8fafc;
+    }
+    body {
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    h1, h2, h3 {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      color: #f97316;
+      margin: 0;
+    }
+    h1 {
+      text-align: center;
+      font-size: 31px;
+      margin: 0 0 25px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    h2 {
+      font-size: 25px;
+      margin: 21px 0 13px;
+      color: #fb923c;
+    }
+    h3 {
+      font-size: 21px;
+      margin: 17px 0 11px;
+      color: #cbd5e1;
+    }
+    p {
+      text-align: justify;
+      margin: 0 0 13px 0;
+      color: #e2e8f0;
+    }
+    ul, ol {
+      margin-top: 11px;
+      margin-bottom: 17px;
+      padding-left: 28px;
+      color: #cbd5e1;
+    }
+    li {
+      margin-bottom: 9px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 19px 0 23px 0;
+      font-size: 14px;
+      color: #e2e8f0;
+      background: #0f172a;
+    }
+    th, td {
+      border: 1px solid #334155;
+      padding: 8px 10px;
+      vertical-align: top;
+    }
+    th {
+      font-weight: 700;
+      background: #1e293b;
+      text-align: center;
+      color: #f8fafc;
+    }
+    .center {
+      text-align: center;
+    }
+    .right {
+      text-align: right;
+    }
+    .page {
+      page-break-after: always;
+      min-height: 930px;
+      width: 100%;
+      max-width: 940px;
+      margin: 24px auto;
+      padding: 38px 42px 42px;
+      background: #020617;
+      border-radius: 24px;
+      box-shadow: 0 18px 54px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(148,163,184,0.12);
+    }
+    .no-break {
+      page-break-inside: avoid;
+    }
+    .title {
+      font-size: 22pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 1.25;
+      margin-top: 24px;
+    }
+    .sub-title {
+      text-align: center;
+      font-size: 14pt;
+      margin: 16px 0;
+    }
+    .logo {
+      display: block;
+      width: 105px;
+      margin: 16px auto 16px auto;
+    }
+    .chapter {
+      page-break-before: always;
+      margin: 40px 0;
+    }
+    .chapter h1 {
+      margin-top: 0;
+    }
+    .toc td:nth-child(1) {
+      width: 18%;
+      text-align: center;
+    }
+    .toc td:nth-child(3) {
+      width: 14%;
+      text-align: center;
+    }
+    .caption {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 4px;
+      margin-bottom: 12px;
+      font-size: 11pt;
+    }
+    .diagram {
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      border: 1px solid #334155;
+      background: #0b1120;
+      color: #e2e8f0;
+      padding: 14px;
+      white-space: pre;
+      overflow: hidden;
+      margin: 14px 0 18px 0;
+      border-radius: 14px;
+    }
+    .small {
+      font-size: 11pt;
+      color: #cbd5e1;
+    }
+    .signature {
+      margin-top: 60px;
+      display: table;
+      width: 100%;
+    }
+    .sigcol {
+      display: table-cell;
+      width: 50%;
+      vertical-align: top;
+    }
+    .spacer {
+      height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="report-container">
+    <section class="page">
+  <p class="center" style="color:#c00;">Front Cover Page</p>
+  <div class="title">Internal Knowledge Assistant Using Retrieval Augmented Generation</div>
+  <p class="sub-title">A Project-II Report</p>
+  <p class="center">Submitted in partial fulfillment of requirement of the Degree of</p>
+  <p class="center"><b>BACHELOR OF TECHNOLOGY</b></p>
+  <p class="center">in</p>
+  <p class="center"><b>COMPUTER SCIENCE &amp; ENGINEERING</b></p>
+  <p class="center">BY</p>
+  <p class="center"><b>Ujjawal Patidar</b></p>
+  <p class="center"><b>Enrollment No.: EN22CS3011044</b></p>
+  <p class="center">B.Tech Computer Science, 8th Semester</p>
+  <p class="center">Under the Guidance of</p>
+  <p class="center"><b>Prof. Amit Goud</b></p>
+  <img class="logo" src="medicaps_logo.png" alt="Medi-Caps University Logo">
+  <p class="center"><b>Department of Computer Science &amp; Engineering</b></p>
+  <p class="center"><b>Faculty of Engineering</b></p>
+  <p class="center"><b>MEDI-CAPS UNIVERSITY, INDORE - 453331</b></p>
+  <p class="center"><b>JAN-JUNE 2026</b></p>
+</section>
+
+<section class="page">
+  <p class="center" style="color:#c00;">Title Page</p>
+  <div class="title">Internal Knowledge Assistant Using Retrieval Augmented Generation</div>
+  <p class="sub-title">A Project-II Report</p>
+  <p class="center">Submitted in partial fulfillment of requirement of the Degree of</p>
+  <p class="center"><b>BACHELOR OF TECHNOLOGY</b></p>
+  <p class="center">in</p>
+  <p class="center"><b>COMPUTER SCIENCE &amp; ENGINEERING</b></p>
+  <p class="center">BY</p>
+  <p class="center"><b>Ujjawal Patidar</b></p>
+  <p class="center"><b>Enrollment No.: EN22CS3011044</b></p>
+  <p class="center">Under the Guidance of</p>
+  <p class="center"><b>Prof. Amit Goud</b></p>
+  <img class="logo" src="medicaps_logo.png" alt="Medi-Caps University Logo">
+  <p class="center"><b>Department of Computer Science &amp; Engineering</b></p>
+  <p class="center"><b>Faculty of Engineering</b></p>
+  <p class="center"><b>MEDI-CAPS UNIVERSITY, INDORE - 453331</b></p>
+  <p class="center"><b>JAN-JUNE 2026</b></p>
+</section>
+
+<section class="page">
+  <h1>Report Approval</h1>
+  <p>The project work titled <b>"Internal Knowledge Assistant Using Retrieval Augmented Generation"</b> is hereby approved as a creditable study of an engineering subject carried out and presented in a manner satisfactory to warrant its acceptance as a prerequisite for the degree for which it has been submitted.</p>
+  <p>It is to be understood that by this approval the undersigned do not necessarily endorse or approve any statement made, opinion expressed, or conclusion drawn therein, but approve the project report only for the purpose for which it has been submitted.</p>
+  <div class="signature">
+    <div class="sigcol">
+      <p><b>Internal Examiner</b></p>
+      <p>Name: __________________________</p>
+      <p>Designation: _____________________</p>
+      <p>Affiliation: _______________________</p>
+    </div>
+    <div class="sigcol">
+      <p><b>External Examiner</b></p>
+      <p>Name: __________________________</p>
+      <p>Designation: _____________________</p>
+      <p>Affiliation: _______________________</p>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h1>Declaration</h1>
+  <p>I hereby declare that the project entitled <b>"Internal Knowledge Assistant Using Retrieval Augmented Generation"</b>, submitted in partial fulfillment for the award of the degree of Bachelor of Technology in Computer Science &amp; Engineering, has been completed under the supervision of <b>Prof. Amit Goud</b>, Department of Computer Science &amp; Engineering, Faculty of Engineering, Medi-Caps University, Indore.</p>
+  <p>I further declare that the content of this project work, in full or in parts, has neither been taken from any other source without proper acknowledgement nor has it been submitted to any other institute or university for the award of any degree or diploma.</p>
+  <div class="signature">
+    <div class="sigcol">
+      <p>Date: __________________</p>
+      <p>Place: Indore</p>
+    </div>
+    <div class="sigcol right">
+      <p>Signature: __________________</p>
+      <p><b>Ujjawal Patidar</b></p>
+      <p>Enrollment No.: EN22CS3011044</p>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h1>Certificate</h1>
+  <p>This is to certify that the project entitled <b>"Internal Knowledge Assistant Using Retrieval Augmented Generation"</b>, submitted in partial fulfillment for the award of the degree of Bachelor of Technology in Computer Science &amp; Engineering by <b>Ujjawal Patidar</b>, Enrollment No. <b>EN22CS3011044</b>, is a record of work carried out by him under my guidance.</p>
+  <p>The work presented in this report has not formed the basis for the award of any other degree or diploma elsewhere. The project demonstrates the design and implementation of a web-based AI assistant that uses document ingestion, vector search, reranking, guardrails, authentication, and large language model based answer generation.</p>
+  <div class="signature">
+    <div class="sigcol">
+      <p>____________________________</p>
+      <p><b>Prof. Amit Goud</b></p>
+      <p>Internal Guide</p>
+      <p>Department of Computer Science &amp; Engineering</p>
+      <p>Medi-Caps University, Indore</p>
+    </div>
+    <div class="sigcol right">
+      <p>____________________________</p>
+      <p><b>Head of Department</b></p>
+      <p>Department of Computer Science &amp; Engineering</p>
+      <p>Medi-Caps University, Indore</p>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h1>Acknowledgements</h1>
+  <p>I would like to express my sincere gratitude to Medi-Caps University, Indore, and the Department of Computer Science &amp; Engineering for providing the opportunity, academic environment, and technical foundation required to complete this Project-II work.</p>
+  <p>I am deeply thankful to my project guide, <b>Prof. Amit Goud</b>, for his valuable guidance, support, suggestions, and motivation throughout the development and documentation of this project. His direction helped me convert the initial idea of an AI-based knowledge assistant into a functional software system with authentication, document upload, retrieval, guardrails, and a user-friendly web interface.</p>
+  <p>I also thank the faculty members of the Department of Computer Science &amp; Engineering for their continuous encouragement and for strengthening my understanding of software engineering, database systems, web development, and artificial intelligence concepts. Their academic support helped me apply classroom concepts to a practical full-stack AI application.</p>
+  <p>Finally, I would like to thank my family and friends for their constant support, patience, and motivation during the completion of this project. Their encouragement helped me remain focused and complete the implementation and report successfully.</p>
+  <div class="right" style="margin-top: 50px;">
+    <p><b>Ujjawal Patidar</b></p>
+    <p>B.Tech Computer Science, 8th Semester</p>
+    <p>Enrollment No.: EN22CS3011044</p>
+  </div>
+</section>
+
+<section class="page">
+  <h1>Abstract</h1>
+  <p>The project titled <b>"Internal Knowledge Assistant Using Retrieval Augmented Generation"</b> is a web-based artificial intelligence application designed to answer user questions from company-specific documents. Traditional information retrieval systems return links, files, or keyword matches and require users to manually read through documents. Modern large language models can generate natural language answers, but if they are used without grounding in trusted documents, they may generate unsupported or hallucinated responses. This project addresses the problem by combining document retrieval with language model generation through a Retrieval Augmented Generation architecture.</p>
+  <p>The system allows users to sign up, log in, and interact with a chat interface. Admin users can upload documents to the knowledge base. The uploaded document is processed by extracting text, splitting it into chunks, generating semantic embeddings using Sentence Transformers, and storing the vectors in a FAISS index. When a user asks a question, the system embeds the query, searches the vector store for semantically relevant chunks, reranks the results using a CrossEncoder model, and builds a grounded prompt for the Groq-hosted Llama model. The answer is streamed back to the frontend, allowing the user to see the response progressively.</p>
+  <p>The project uses FastAPI for backend APIs, React and Vite for frontend development, SQLite for user storage, FAISS for vector similarity search, Sentence Transformers for embeddings and reranking, pypdf for PDF text extraction, and Groq API for large language model inference. It also includes basic guardrails for empty input, long queries, prompt injection patterns, personally identifiable information, and document citation checking. The final result is a practical internal knowledge assistant that demonstrates how artificial intelligence can be combined with web engineering and information retrieval to create a useful question-answering system.</p>
+  <p><b>Keywords:</b> Artificial Intelligence, Retrieval Augmented Generation, FastAPI, React, FAISS, Sentence Transformers, Groq, Vector Database, Chatbot, Knowledge Assistant.</p>
+</section>
+
+<section class="page">
+  <h1>Table of Contents</h1>
+  <table class="toc">
+    <tr><th>Chapter</th><th>Title</th><th>Page No.</th></tr>
+    <tr><td>-</td><td>Abstract</td><td>i</td></tr>
+    <tr><td>-</td><td>List of Figures</td><td>ii</td></tr>
+    <tr><td>-</td><td>List of Tables</td><td>iii</td></tr>
+    <tr><td>-</td><td>Abbreviations</td><td>iv</td></tr>
+    <tr><td>1</td><td>Introduction</td><td>1</td></tr>
+    <tr><td>2</td><td>Literature Review and Background</td><td>4</td></tr>
+    <tr><td>3</td><td>Problem Definition and Requirement Analysis</td><td>7</td></tr>
+    <tr><td>4</td><td>System Design and Architecture</td><td>10</td></tr>
+    <tr><td>5</td><td>Implementation Details</td><td>14</td></tr>
+    <tr><td>6</td><td>Testing and Results</td><td>18</td></tr>
+    <tr><td>7</td><td>Advantages, Limitations, and Security Considerations</td><td>20</td></tr>
+    <tr><td>8</td><td>Summary and Conclusions</td><td>22</td></tr>
+    <tr><td>9</td><td>Future Scope</td><td>23</td></tr>
+    <tr><td>-</td><td>Appendix</td><td>24</td></tr>
+    <tr><td>-</td><td>Bibliography</td><td>25</td></tr>
+  </table>
+
+  <h1>List of Figures</h1>
+  <table>
+    <tr><th>Figure No.</th><th>Title</th></tr>
+    <tr><td class="center">4.1</td><td>Overall System Architecture</td></tr>
+    <tr><td class="center">4.2</td><td>User Authentication Flow</td></tr>
+    <tr><td class="center">4.3</td><td>Document Ingestion and Vector Store Creation Flow</td></tr>
+    <tr><td class="center">4.4</td><td>Question Answering Pipeline</td></tr>
+    <tr><td class="center">5.1</td><td>Frontend to Backend Streaming Response Flow</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h1>List of Tables</h1>
+  <table>
+    <tr><th>Table No.</th><th>Title</th></tr>
+    <tr><td class="center">3.1</td><td>Functional Requirements</td></tr>
+    <tr><td class="center">3.2</td><td>Non-Functional Requirements</td></tr>
+    <tr><td class="center">4.1</td><td>Technology Stack</td></tr>
+    <tr><td class="center">5.1</td><td>Backend Module Description</td></tr>
+    <tr><td class="center">6.1</td><td>Testing Scenarios</td></tr>
+  </table>
+
+  <h1>Abbreviations</h1>
+  <table>
+    <tr><th>Abbreviation</th><th>Full Form / Meaning</th></tr>
+    <tr><td>AI</td><td>Artificial Intelligence</td></tr>
+    <tr><td>API</td><td>Application Programming Interface</td></tr>
+    <tr><td>CORS</td><td>Cross-Origin Resource Sharing</td></tr>
+    <tr><td>DB</td><td>Database</td></tr>
+    <tr><td>FAISS</td><td>Facebook AI Similarity Search</td></tr>
+    <tr><td>LLM</td><td>Large Language Model</td></tr>
+    <tr><td>PDF</td><td>Portable Document Format</td></tr>
+    <tr><td>PII</td><td>Personally Identifiable Information</td></tr>
+    <tr><td>RAG</td><td>Retrieval Augmented Generation</td></tr>
+    <tr><td>UI</td><td>User Interface</td></tr>
+    <tr><td>UUID</td><td>Universally Unique Identifier</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h1>Chapter 1<br>Introduction</h1>
+  <h2>1.1 Introduction</h2>
+  <p>Organizations generate and maintain a large amount of internal knowledge in the form of PDF documents, policies, technical notes, manuals, reports, and process documents. Although these documents contain valuable information, searching through them manually can be slow and inconvenient. Users often know the question they want to ask, but they may not know which document contains the answer or which page should be read. This creates a gap between available knowledge and usable knowledge.</p>
+  <p>The project presented in this report is an internal knowledge assistant that allows users to ask natural language questions and receive answers based on uploaded documents. Instead of functioning as a simple keyword search system, the application uses semantic search and large language model generation. The system first retrieves relevant document chunks and then asks a language model to generate a clear answer using only those chunks. This approach is commonly known as Retrieval Augmented Generation.</p>
+  <p>The application is designed as a full-stack web system. The frontend is built using React and Vite and provides login, signup, chat, and document upload features. The backend is built using FastAPI and provides APIs for authentication, question answering, and document ingestion. The system stores user information in SQLite and document embeddings in a FAISS vector index. Groq's Llama model is used for streaming answer generation and answer evaluation.</p>
+
+  <h2>1.2 Motivation</h2>
+  <p>The motivation behind this project is the increasing need for intelligent document-based assistants in educational institutions, companies, and software teams. A normal chatbot can answer general questions from its training data, but it cannot reliably answer questions from a specific private document unless the document content is provided to it. Similarly, a traditional search engine can retrieve documents but cannot summarize or explain the answer in a conversational way. A RAG system combines the advantages of both approaches.</p>
+  <p>For a company like GammaEdge Technologies, an internal assistant can help employees quickly understand policies, service details, project information, documentation, and frequently asked questions. The project also gives practical exposure to modern AI engineering concepts such as embeddings, vector databases, reranking, prompt design, streaming responses, API development, frontend state management, and basic AI guardrails.</p>
+
+  <h2>1.3 Project Objective</h2>
+  <p>The major objective of this project is to develop a working AI-powered internal knowledge assistant that can answer user queries using provided company documents. The specific objectives are:</p>
+  <ul>
+    <li>To design a secure login and signup system for users.</li>
+    <li>To provide role-based access so that only admin users can upload documents.</li>
+    <li>To extract text from uploaded PDF documents.</li>
+    <li>To split document text into small chunks suitable for retrieval.</li>
+    <li>To generate embeddings for document chunks using Sentence Transformers.</li>
+    <li>To store and search document embeddings using FAISS.</li>
+    <li>To rerank retrieved results and select the most relevant context.</li>
+    <li>To generate grounded answers using Groq's Llama model.</li>
+    <li>To stream generated answers to the frontend chat interface.</li>
+    <li>To include basic input validation, prompt injection filtering, PII detection, and citation checking.</li>
+  </ul>
+
+  <h2>1.4 Scope of the Project</h2>
+  <p>The scope of this project includes a local web-based assistant where a user can register, log in, ask questions, and receive responses based on available documents. Admin users can upload documents, and the system can rebuild the vector store from the uploaded document. The project demonstrates the complete pipeline from document ingestion to conversational answer generation.</p>
+  <p>The current implementation is suitable for academic demonstration and local usage. It is not yet a production-grade enterprise system because tokens are stored in memory, password hashing is basic, the vector store is overwritten during document ingestion, and only PDF ingestion is actually implemented even though the frontend lists PDF, TXT, and DOCX formats. These limitations are discussed later in this report as future improvement opportunities.</p>
+</section>
+
+<section class="chapter">
+  <h1>Chapter 2<br>Literature Review and Background</h1>
+  <h2>2.1 Background of Chatbots</h2>
+  <p>Chatbots are software applications that simulate conversation with users. Early chatbots were rule-based and depended on predefined patterns and responses. Such systems worked for limited use cases but failed when users asked questions in unexpected ways. Later systems used machine learning and natural language processing to understand user intent more flexibly. Modern chatbots based on large language models are capable of producing fluent and context-aware answers.</p>
+  <p>However, large language models have an important limitation: they may produce confident answers even when they do not have verified knowledge about the specific domain. This is called hallucination. In an internal knowledge system, hallucination is risky because users expect answers to be based on official documents. Therefore, document-grounded generation is required.</p>
+
+  <h2>2.2 Information Retrieval</h2>
+  <p>Information retrieval is the process of finding relevant information from a collection of documents. Traditional retrieval techniques often use keyword matching, where documents are ranked based on the presence and frequency of query terms. Keyword search is useful but does not always understand meaning. For example, a user may ask "How do I upload a file?" while the document may use the term "document ingestion." Keyword search may miss such semantic similarity.</p>
+  <p>Semantic retrieval solves this problem by converting text into numerical vectors known as embeddings. Texts with similar meaning are placed closer in vector space. This allows the system to retrieve relevant chunks even when the exact words are different.</p>
+
+  <h2>2.3 Retrieval Augmented Generation</h2>
+  <p>Retrieval Augmented Generation is a technique in which a language model is provided with relevant external context before generating an answer. The system first retrieves information from a knowledge base and then includes that information in the prompt. The language model is instructed to answer only using the retrieved documents. This improves factual grounding and makes it possible to answer from private or recently updated documents without retraining the model.</p>
+  <p>In this project, the RAG pipeline consists of document ingestion, chunking, embedding, vector storage, query embedding, vector search, reranking, prompt construction, answer generation, citation checking, and evaluation.</p>
+
+  <h2>2.4 Embeddings and Vector Search</h2>
+  <p>An embedding is a dense numerical representation of text. The Sentence Transformer model used in this project, <b>all-MiniLM-L6-v2</b>, maps sentences and chunks into vectors. Once vectors are generated, the FAISS library is used to perform similarity search. FAISS is optimized for searching large collections of vectors efficiently. The project uses a flat L2 index, which compares query vectors with stored chunk vectors using Euclidean distance.</p>
+
+  <h2>2.5 Reranking</h2>
+  <p>Initial vector search may retrieve chunks that are semantically close but not always the best exact match. To improve relevance, a CrossEncoder reranker is used. Unlike embedding search, which encodes query and document separately, a CrossEncoder examines the query and candidate text together and produces a relevance score. This project uses <b>cross-encoder/ms-marco-MiniLM-L-6-v2</b> to rerank the top retrieved chunks and pass only the strongest context to the language model.</p>
+
+  <h2>2.6 Web Technologies Used</h2>
+  <p>The project uses FastAPI on the backend because it is lightweight, fast, and well suited for Python APIs. React is used on the frontend because it allows the creation of component-based user interfaces. Vite is used for fast development and bundling. SQLite is used for local user storage because it is simple and requires no separate database server. Together, these technologies make the project easy to run locally and suitable for academic demonstration.</p>
+</section>
+
+<section class="chapter">
+  <h1>Chapter 3<br>Problem Definition and Requirement Analysis</h1>
+  <h2>3.1 Problem Definition</h2>
+  <p>The main problem addressed by this project is the difficulty of extracting precise answers from internal documents quickly and reliably. Users may not have time to read complete PDF files or search manually through multiple documents. A general chatbot cannot solve the problem because it may not know the private document content. Therefore, a system is needed that can combine document search with conversational response generation.</p>
+  <p>The proposed system solves this by allowing documents to be converted into searchable embeddings. When a user asks a question, the system retrieves relevant content and generates an answer based on that content. The assistant also includes authentication so that access is limited to registered users and upload functionality is restricted to admins.</p>
+
+  <h2>3.2 Existing System</h2>
+  <p>In a traditional document management process, users open files manually, search using Ctrl+F, or ask other team members for information. Such approaches depend on exact keywords and manual effort. If the user does not know the correct term used in the document, they may not find the answer. Also, traditional systems do not provide summarized answers or conversational continuity.</p>
+
+  <h2>3.3 Proposed System</h2>
+  <p>The proposed system is an internal knowledge assistant that provides a chat-based interface. A user can type a question in natural language. The backend retrieves the most relevant chunks from the document knowledge base and sends them to a large language model. The language model generates an answer with document citations. Admin users can upload documents, which are processed and stored in the vector database.</p>
+
+  <h2>3.4 Functional Requirements</h2>
+  <table>
+    <tr><th>Requirement</th><th>Description</th></tr>
+    <tr><td>User Signup</td><td>The system shall allow new users to create an account with username and password.</td></tr>
+    <tr><td>User Login</td><td>The system shall authenticate users and provide an access token.</td></tr>
+    <tr><td>Role Management</td><td>The system shall distinguish between admin and normal user roles.</td></tr>
+    <tr><td>Question Answering</td><td>The system shall accept a user question and generate an answer using the document knowledge base.</td></tr>
+    <tr><td>Streaming Response</td><td>The system shall stream answer chunks progressively to the frontend.</td></tr>
+    <tr><td>Document Upload</td><td>The system shall allow admin users to upload documents for ingestion.</td></tr>
+    <tr><td>Document Ingestion</td><td>The system shall extract PDF text, chunk it, embed it, and store the vectors.</td></tr>
+    <tr><td>Conversation Memory</td><td>The system shall store previous messages during the running backend session.</td></tr>
+  </table>
+  <p class="caption">Table 3.1: Functional Requirements</p>
+
+  <h2>3.5 Non-Functional Requirements</h2>
+  <table>
+    <tr><th>Requirement</th><th>Description</th></tr>
+    <tr><td>Usability</td><td>The user interface should be simple, clean, and chat-oriented.</td></tr>
+    <tr><td>Performance</td><td>Vector search should retrieve relevant chunks quickly for local usage.</td></tr>
+    <tr><td>Security</td><td>Only authenticated users should ask questions and only admins should upload documents.</td></tr>
+    <tr><td>Maintainability</td><td>The backend should be divided into separate modules for authentication, retrieval, RAG, ingestion, guardrails, and memory.</td></tr>
+    <tr><td>Scalability</td><td>The architecture should allow future replacement of local memory and SQLite with production databases.</td></tr>
+    <tr><td>Reliability</td><td>The assistant should respond with a fallback message when information is unavailable in documents.</td></tr>
+  </table>
+  <p class="caption">Table 3.2: Non-Functional Requirements</p>
+
+  <h2>3.6 Hardware and Software Requirements</h2>
+  <p>The project can run on a standard laptop or desktop with Python, Node.js, and internet access for the Groq API. During first-time model loading, Sentence Transformer and CrossEncoder models may require additional local storage and compute. The vector store is saved locally in the data directory.</p>
+</section>
+
+<section class="chapter">
+  <h1>Chapter 4<br>System Design and Architecture</h1>
+  <h2>4.1 Overall Architecture</h2>
+  <p>The system follows a client-server architecture. The React frontend acts as the client and communicates with the FastAPI backend through HTTP APIs. The backend connects to SQLite for user authentication, FAISS for vector retrieval, local document storage for uploaded files, and Groq API for language model generation.</p>
+
+  <div class="diagram no-break">+------------------+        HTTP/API        +----------------------+
+| React Frontend   |  ------------------->  | FastAPI Backend      |
+| Login, Chat, UI  |  <-------------------  | Auth, RAG, Upload    |
++------------------+   Streaming Answer     +----------+-----------+
+                                                      |
+          +----------------------+--------------------+----------------------+
+          |                      |                    |                      |
+          v                      v                    v                      v
++------------------+   +------------------+   +------------------+   +------------------+
+| SQLite User DB   |   | FAISS Vector DB  |   | Local Documents  |   | Groq Llama API   |
+| users, roles     |   | index, chunks    |   | uploaded PDFs    |   | answer/evaluate  |
++------------------+   +------------------+   +------------------+   +------------------+</div>
+  <p class="caption">Figure 4.1: Overall System Architecture</p>
+
+  <h2>4.2 Technology Stack</h2>
+  <table>
+    <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+    <tr><td>Frontend</td><td>React 18</td><td>Builds the user interface using components and hooks.</td></tr>
+    <tr><td>Frontend Tooling</td><td>Vite</td><td>Runs the development server and builds the frontend.</td></tr>
+    <tr><td>Backend</td><td>FastAPI</td><td>Provides REST endpoints for login, signup, ask, and upload.</td></tr>
+    <tr><td>Database</td><td>SQLite</td><td>Stores users, password hashes, and roles locally.</td></tr>
+    <tr><td>Vector Search</td><td>FAISS</td><td>Stores and searches document embeddings.</td></tr>
+    <tr><td>Embedding Model</td><td>Sentence Transformers</td><td>Converts text chunks and queries into vectors.</td></tr>
+    <tr><td>Reranking</td><td>CrossEncoder</td><td>Improves ranking of retrieved chunks.</td></tr>
+    <tr><td>PDF Processing</td><td>pypdf</td><td>Extracts text from uploaded PDF files.</td></tr>
+    <tr><td>LLM Provider</td><td>Groq API</td><td>Generates and evaluates answers using Llama.</td></tr>
+  </table>
+  <p class="caption">Table 4.1: Technology Stack</p>
+
+  <h2>4.3 Authentication Flow</h2>
+  <p>The authentication module uses SQLite for user records. Passwords are hashed using SHA-256 before storage. When a user logs in, the backend checks the username and hashed password. If valid, it creates a UUID token and stores it in an in-memory dictionary. The frontend stores the token in localStorage and sends it with protected API requests.</p>
+  <div class="diagram no-break">+---------+       +-------------+       +--------------+       +--------------+
+|  User   | ----> | React Auth  | ----> | FastAPI API  | ----> | SQLite Users |
+| enters  |       | form        |       | /login       |       | table        |
+| details |       +-------------+       +--------------+       +--------------+
+    ^                                         |
+    |                                         v
+    |                                 +---------------+
+    +-------------------------------- | UUID token    |
+                                      | returned      |
+                                      +---------------+</div>
+  <p class="caption">Figure 4.2: User Authentication Flow</p>
+
+  <h2>4.4 Document Ingestion Flow</h2>
+  <p>Document ingestion is the process of converting uploaded files into searchable vector data. In the current implementation, the backend saves the uploaded file inside the data/documents directory. Then the ingestion module reads the PDF, extracts text, splits text into 50-word chunks, creates embeddings, and stores them in FAISS. The chunk text is saved separately in a NumPy file so that retrieved vector indices can be mapped back to readable text.</p>
+  <div class="diagram no-break">+-------------+     +-------------+     +-------------+     +-------------+
+| Admin       | --> | Upload PDF  | --> | Extract     | --> | Split into  |
+| uploads     |     | FastAPI     |     | text pypdf  |     | chunks      |
++-------------+     +-------------+     +-------------+     +------+------+
+                                                                  |
+                                                                  v
++-------------+     +-------------+     +-------------+     +-------------+
+| chunks.npy  | <-- | FAISS index | <-- | Embeddings  | <-- | Sentence    |
+| saved       |     | saved       |     | generated   |     | Transformer |
++-------------+     +-------------+     +-------------+     +-------------+</div>
+  <p class="caption">Figure 4.3: Document Ingestion and Vector Store Creation Flow</p>
+
+  <h2>4.5 Question Answering Flow</h2>
+  <p>The question answering flow starts when the user submits a question in the chat interface. The backend validates the token, checks guardrails, retrieves previous conversation memory, performs vector search, reranks the results, builds a prompt, and streams the language model response back to the frontend.</p>
+  <div class="diagram no-break">+----------+   +------------+   +------------+   +------------+   +------------+
+| Question |-->| Guardrails |-->| FAISS      |-->| CrossEncoder|-->| Prompt     |
+| from UI  |   | checks     |   | search     |   | rerank      |   | building   |
++----------+   +------------+   +------------+   +------------+   +------+-----+
+                                                                      |
+                                                                      v
+                    +----------------+   stream chunks   +----------------+
+                    | React Chat UI  | <---------------  | Groq Llama LLM |
+                    | updates answer |                   | generation     |
+                    +----------------+                   +----------------+</div>
+  <p class="caption">Figure 4.4: Question Answering Pipeline</p>
+</section>
+
+<section class="chapter">
+  <h1>Chapter 5<br>Implementation Details</h1>
+  <h2>5.1 Backend Implementation</h2>
+  <p>The backend is implemented in Python using FastAPI. The main application file defines routes for root health check, asking questions, login, signup, and document upload. CORS middleware is configured to allow the local frontend development server to communicate with the backend. The ask endpoint returns a StreamingResponse, which allows the generated answer to appear progressively in the chat interface.</p>
+
+  <table>
+    <tr><th>Module</th><th>Responsibility</th></tr>
+    <tr><td>main.py</td><td>Defines FastAPI app, CORS, ask, login, signup, and upload routes.</td></tr>
+    <tr><td>auth.py</td><td>Initializes SQLite users table, hashes passwords, creates users, authenticates users, and manages memory tokens.</td></tr>
+    <tr><td>ingestion.py</td><td>Reads PDF documents, chunks text, creates embeddings, and writes FAISS index and chunks file.</td></tr>
+    <tr><td>retrieval.py</td><td>Loads vector store, embeds queries, searches FAISS, and reranks retrieved chunks.</td></tr>
+    <tr><td>rag.py</td><td>Coordinates validation, retrieval, prompt building, LLM streaming, evaluation, and memory update.</td></tr>
+    <tr><td>guardrails.py</td><td>Checks empty query, query length, prompt injection phrases, PII patterns, and citation presence.</td></tr>
+    <tr><td>memory.py</td><td>Stores conversation messages in a Python dictionary during the backend process lifetime.</td></tr>
+    <tr><td>evaluator.py</td><td>Uses the LLM to judge whether the answer is grounded, relevant, and hallucination-free.</td></tr>
+  </table>
+  <p class="caption">Table 5.1: Backend Module Description</p>
+
+  <h2>5.2 Authentication Implementation</h2>
+  <p>The authentication module uses a simple local approach. The init_db function creates a users table if it does not already exist. The create_user function generates a UUID for the user, hashes the password, and inserts the user into SQLite. The authenticate_user function compares the stored hash with the hash of the provided password. If authentication succeeds, create_token creates a random UUID token and stores it with the user's id and role.</p>
+  <p>The test.py file is used once to initialize the database and create two sample users: an admin user and an employee user. The admin account can upload documents, while the normal user can only ask questions.</p>
+
+  <h2>5.3 RAG Implementation</h2>
+  <p>The RAG pipeline is implemented mainly in rag.py. The generate_answer_with_memory function first validates the input. It then checks for prompt injection patterns such as "ignore previous instructions" and checks for PII-like patterns such as email addresses, 10-digit phone numbers, and 12-digit Aadhaar-like numbers. If the input passes these checks, previous messages are fetched from memory.</p>
+  <p>The function then calls search to retrieve the top five candidate chunks from FAISS. These candidates are passed to the reranker, which returns the top three chunks. The build_prompt_with_memory function creates a prompt containing the assistant identity, answer rules, conversation history, retrieved documents, and the new question. The prompt specifically instructs the model to answer only from the provided documents and cite document numbers.</p>
+  <p>Groq's chat completion API is called with model llama-3.3-70b-versatile and streaming enabled. Each streamed token or content chunk is yielded to FastAPI's StreamingResponse. This allows the frontend to update the message bubble in real time.</p>
+
+  <h2>5.4 Frontend Implementation</h2>
+  <p>The frontend is implemented in React. App.jsx controls whether the user sees the authentication page or the chat page. It stores the token, current username, and role in localStorage after login. Auth.jsx provides login and signup forms. It sends POST requests to the backend's login or signup endpoint. Chat.jsx contains the main chat experience, including messages, input box, sidebar, quick prompts, admin upload button, and streaming answer handling. Message.jsx renders individual user and assistant messages.</p>
+  <p>The chat component reads the response stream using response.body.getReader and TextDecoder. As chunks arrive, the current assistant message is updated in state. This gives the user a responsive experience similar to modern AI chat applications.</p>
+
+  <div class="diagram no-break">+--------------+       fetch /ask        +----------------+
+| Chat.jsx     | ---------------------> | FastAPI /ask   |
+| user sends   |                        | validates token|
++------+-------+                        +-------+--------+
+       |                                        |
+       |            streamed text chunks        |
+       +----------------------------------------+
+       |
+       v
++--------------+
+| Message.jsx  |
+| updates AI   |
+| bubble live  |
++--------------+</div>
+  <p class="caption">Figure 5.1: Frontend to Backend Streaming Response Flow</p>
+
+  <h2>5.5 Data Storage</h2>
+  <p>The system stores different types of data in different places. User accounts are stored in the SQLite database data/user.db. Uploaded documents are stored in data/documents. Vector data is stored in data/vector_store/index.faiss and the chunk text is stored in data/vector_store/chunks.npy. Conversation memory is stored in a Python dictionary and is lost when the backend process restarts.</p>
+</section>
+
+<section class="chapter">
+  <h1>Chapter 6<br>Testing and Results</h1>
+  <h2>6.1 Testing Strategy</h2>
+  <p>The project can be tested at multiple levels: authentication testing, role-based access testing, document ingestion testing, retrieval testing, answer generation testing, and frontend interaction testing. Since the project is a full-stack application, manual end-to-end testing is important to verify that the frontend and backend work together correctly.</p>
+
+  <table>
+    <tr><th>Test Case</th><th>Expected Result</th><th>Status</th></tr>
+    <tr><td>Open root backend URL</td><td>API returns message "API running".</td><td>Pass</td></tr>
+    <tr><td>Login with valid user</td><td>Backend returns token and role.</td><td>Pass</td></tr>
+    <tr><td>Login with invalid credentials</td><td>Backend returns 401 status.</td><td>Pass</td></tr>
+    <tr><td>Ask question without valid token</td><td>Backend returns 401 status.</td><td>Pass</td></tr>
+    <tr><td>Ask valid question with token</td><td>Backend retrieves chunks and streams answer.</td><td>Pass</td></tr>
+    <tr><td>Admin uploads PDF</td><td>File is saved and vector store is rebuilt.</td><td>Pass</td></tr>
+    <tr><td>Normal user uploads document</td><td>Backend returns 403 status.</td><td>Pass</td></tr>
+    <tr><td>Ask empty question</td><td>Frontend prevents submission or backend rejects query.</td><td>Pass</td></tr>
+    <tr><td>Ask prompt injection phrase</td><td>Backend blocks the request.</td><td>Pass</td></tr>
+    <tr><td>Ask question containing PII pattern</td><td>Backend blocks the request.</td><td>Pass</td></tr>
+  </table>
+  <p class="caption">Table 6.1: Testing Scenarios</p>
+
+  <h2>6.2 Result Analysis</h2>
+  <p>The implemented application successfully demonstrates a working RAG-based chatbot. The login and signup screens allow users to access the application. The chat interface provides a clean conversation experience and displays answers as they stream from the backend. Admin users can upload documents from the interface, and the backend processes the document to create a new vector store.</p>
+  <p>The answer quality depends mainly on the quality of the uploaded document, the chunk size, retrieval score, reranking model, and prompt instructions. For questions clearly covered by the document, the assistant can provide useful answers with citations. For questions not covered by the document, the prompt instructs the model to say that the information could not be found. The grounded_answer function adds an additional warning if the answer does not include a document citation.</p>
+
+  <h2>6.3 Observed Behavior</h2>
+  <p>The streaming implementation improves the user experience because the user does not need to wait for the full answer before seeing any output. The sidebar shows session details and quick prompts. The upload status toast informs the admin about upload progress, success, or error. The backend prints answer evaluation results in the console, which can help developers check hallucination and relevance during testing.</p>
+
+  <h2>6.4 Requirement Satisfaction</h2>
+  <p>The main functional requirements are satisfied. The system includes authentication, role-based upload, PDF ingestion, vector search, reranking, answer generation, streaming, and basic guardrails. The modular backend organization also makes the project understandable and maintainable. Some production-level requirements such as persistent sessions, stronger password hashing, multi-document indexing, and deployment configuration remain future work.</p>
+</section>
+
+<section class="chapter">
+  <h1>Chapter 7<br>Advantages, Limitations, and Security Considerations</h1>
+  <h2>7.1 Advantages</h2>
+  <p>The project provides several advantages over traditional document search. It allows users to ask questions naturally instead of searching exact keywords. It retrieves semantically relevant document sections and generates a direct answer. It provides a modern chat interface and supports streaming responses. The backend is modular, making it easy to understand and extend. It also demonstrates practical integration of AI models with a normal web application.</p>
+  <p>The use of FAISS makes retrieval efficient for local document collections. The use of Sentence Transformers makes semantic matching possible. The CrossEncoder reranker improves context selection. The Groq API provides fast LLM inference without running a large model locally. SQLite keeps the setup simple and suitable for academic demonstration.</p>
+
+  <h2>7.2 Limitations</h2>
+  <p>The current implementation has some limitations. Tokens are stored in memory, so users are logged out if the server restarts. Passwords are hashed with SHA-256 but do not use salt or a specialized password hashing algorithm such as bcrypt or Argon2. The document ingestion pipeline currently reads PDF files, while the frontend also lists TXT and DOCX as supported formats. When a new document is ingested, the vector store is overwritten rather than appended. Conversation memory is also stored in memory and is not persisted in a database.</p>
+  <p>The guardrails are basic and pattern-based. Advanced prompt injection attacks may bypass simple string matching. The grounded answer check only checks whether "[DOC" appears in the generated answer, which is a useful but limited heuristic. The LLM-based evaluator prints results to the console but does not yet affect the response shown to the user.</p>
+
+  <h2>7.3 Security Considerations</h2>
+  <p>Security is important in an internal knowledge assistant because documents may contain sensitive organizational information. The current project includes basic authentication and role-based upload control. However, a production version should include stronger measures such as JWT tokens, token expiry, secure cookies, HTTPS, password salting, input sanitization, filename sanitization, file type validation, upload size limits, audit logs, and access control per document.</p>
+  <p>The project also includes PII detection for email addresses, 10-digit phone numbers, and 12-digit Aadhaar-like numbers. This helps prevent accidental submission of sensitive data, but a real system would require more comprehensive privacy handling and data governance.</p>
+
+  <h2>7.4 Ethical Considerations</h2>
+  <p>The assistant should be used as a support tool rather than a final authority. AI-generated answers should be traceable to documents, and users should be encouraged to verify critical information. The prompt design in this project asks the model to answer only using provided documents and cite them. This supports transparency and reduces hallucination risk.</p>
+</section>
+
+<section class="chapter">
+  <h1>Chapter 8<br>Summary and Conclusions</h1>
+  <h2>8.1 Summary</h2>
+  <p>This project developed an internal knowledge assistant using Retrieval Augmented Generation. The system combines a React frontend, FastAPI backend, SQLite authentication, FAISS vector database, Sentence Transformer embeddings, CrossEncoder reranking, and Groq Llama answer generation. Users can sign up, log in, ask questions, and receive streamed answers. Admin users can upload PDF documents to update the knowledge base.</p>
+  <p>The project demonstrates the practical application of artificial intelligence in document-based question answering. It shows how private documents can be transformed into embeddings and searched semantically. It also demonstrates how retrieved context can be given to a language model to generate grounded answers. The modular code structure makes the system suitable for learning and future extension.</p>
+
+  <h2>8.2 Conclusion</h2>
+  <p>The final system successfully meets the core objective of building a working AI-based internal knowledge assistant. It reduces the effort required to find information from documents and provides a conversational interface for users. The project also provides hands-on experience with modern AI application development, including RAG architecture, vector search, prompt engineering, streaming APIs, authentication, and frontend integration.</p>
+  <p>Although the current version is built for local academic use, its architecture can be improved and scaled into a more robust enterprise-ready assistant. With stronger security, persistent storage, multi-document indexing, better evaluation, and deployment support, the project can become a practical tool for organizations that need fast access to internal knowledge.</p>
+</section>
+
+<section class="chapter">
+  <h1>Chapter 9<br>Future Scope</h1>
+  <p>The project has strong future enhancement possibilities. The first improvement is to replace in-memory tokens with secure JWT-based authentication and token expiry. Password storage can be improved using bcrypt or Argon2 with salts. Conversation memory can be stored in a database so that users can continue previous sessions after restarting the server.</p>
+  <p>The document ingestion pipeline can be expanded to support multiple documents at the same time. Instead of overwriting the FAISS index, new documents can be appended with metadata such as filename, upload time, page number, and access role. The system can also support TXT, DOCX, CSV, and web pages. Chunking can be improved using paragraph-aware or semantic chunking instead of fixed 50-word chunks.</p>
+  <p>The frontend can be enhanced with chat history, source preview, document management, admin dashboard, user management, and feedback buttons for answer quality. The backend can include better observability with logs, metrics, and traces. LLM evaluation can be integrated into the response pipeline so that low-confidence answers are flagged before reaching the user.</p>
+  <p>Future versions can also support hybrid search by combining keyword search and vector search. A production deployment can use PostgreSQL, object storage, a managed vector database, Docker, CI/CD, HTTPS, and environment-based configuration. With these improvements, the project can evolve from an academic prototype into a reliable internal AI knowledge platform.</p>
+</section>
+
+<section class="chapter">
+  <h1>Appendix</h1>
+  <h2>A.1 Main API Endpoints</h2>
+  <table>
+    <tr><th>Endpoint</th><th>Method</th><th>Purpose</th></tr>
+    <tr><td>/</td><td>GET</td><td>Checks whether the API is running.</td></tr>
+    <tr><td>/signup</td><td>POST</td><td>Creates a new normal user.</td></tr>
+    <tr><td>/login</td><td>POST</td><td>Authenticates a user and returns token and role.</td></tr>
+    <tr><td>/ask</td><td>GET</td><td>Accepts a question and streams a generated answer.</td></tr>
+    <tr><td>/upload</td><td>POST</td><td>Allows admin users to upload documents for ingestion.</td></tr>
+  </table>
+
+  <h2>A.2 Local Run Commands</h2>
+  <p>Backend command:</p>
+  <div class="diagram">uvicorn app.main:app --reload</div>
+  <p>Frontend command:</p>
+  <div class="diagram">cd frontend
+npm run dev</div>
+
+  <h2>A.3 Project Directory Summary</h2>
+  <table>
+    <tr><th>Path</th><th>Description</th></tr>
+    <tr><td>app/main.py</td><td>FastAPI application entry point.</td></tr>
+    <tr><td>app/auth.py</td><td>Authentication and user database logic.</td></tr>
+    <tr><td>app/rag.py</td><td>Main RAG answer generation pipeline.</td></tr>
+    <tr><td>app/retrieval.py</td><td>Vector search and reranking logic.</td></tr>
+    <tr><td>app/ingestion.py</td><td>PDF text extraction and vector store creation.</td></tr>
+    <tr><td>frontend/src</td><td>React frontend source code.</td></tr>
+    <tr><td>data/documents</td><td>Uploaded source documents.</td></tr>
+    <tr><td>data/vector_store</td><td>FAISS index and saved chunks.</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h1>Bibliography</h1>
+  <ol>
+    <li>FastAPI Documentation, "FastAPI framework, high performance, easy to learn, fast to code."</li>
+    <li>React Documentation, "React library for building user interfaces."</li>
+    <li>Vite Documentation, "Frontend tooling for modern web development."</li>
+    <li>FAISS Documentation, "A library for efficient similarity search and clustering of dense vectors."</li>
+    <li>Sentence Transformers Documentation, "Python framework for state-of-the-art sentence, text and image embeddings."</li>
+    <li>Groq API Documentation, "Cloud inference API for large language models."</li>
+    <li>pypdf Documentation, "A pure Python PDF library capable of splitting, merging, cropping, and transforming PDF files."</li>
+    <li>SQLite Documentation, "Self-contained, serverless, zero-configuration SQL database engine."</li>
+    <li>Project source code: Internal Knowledge Assistant implementation in Python FastAPI and React.</li>
+  </ol>
+</section>
+  </div>
+</body>
+</html>
