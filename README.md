@@ -125,8 +125,4 @@ After logging in, the `Project Report` button appears in the bottom-left corner 
 
 - Make sure the backend is running before using the chat UI.
 - The report viewer is only available after successful authentication.
-- This project is designed for local/demo use and is not production hardened.
-
 ---
-
-If you want, I can also create a short `frontend/README.md` focused on the React app only.
