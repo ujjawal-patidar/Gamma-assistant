@@ -1,4 +1,4 @@
-# Internal Knowledge Assistant (Frontend)
+# Gamma-Assistant (Internal Knowledge Assistant) 
 
 A lightweight React + Vite frontend for an internal knowledge assistant powered by a FastAPI backend, FAISS retrieval, and Groq LLM streaming.
 
@@ -68,19 +68,19 @@ Once logged in, the `Project Report` button appears in the bottom-left corner of
 
 These screenshots are shown in time order from first to last, documenting the frontend flow and project UI.
 
-1. First screenshot (earliest):
+1. SignIn / SignUp:
 
    ![Screenshot 1](frontend/public/Screenshot%20from%202026-05-05%2000-15-38.png)
 
-2. Second screenshot:
+2. Chat with Gamma-Assistant:
 
    ![Screenshot 2](frontend/public/Screenshot%20from%202026-05-05%2000-19-34.png)
 
-3. Third screenshot:
+3. Project Documentation:
 
    ![Screenshot 3](frontend/public/Screenshot%20from%202026-05-05%2000-19-49.png)
 
-4. Fourth screenshot (latest):
+4. Project docs:
 
    ![Screenshot 4](frontend/public/Screenshot%20from%202026-05-05%2000-20-01.png)
 
