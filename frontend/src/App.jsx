@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Auth from './components/Auth'
 import Chat from './components/Chat'
 import Doc from './Doc'
@@ -47,26 +47,6 @@ function App() {
           path="/"
           element={
             <div className="container">
-              {isAuthenticated && (
-                <div style={{position: 'fixed',left: 10, bottom: 420, zIndex: 60}}>
-                  <Link
-                    to="/docs"
-                    style={{
-                      color: '#ff8800',
-                      fontWeight: 700,
-                      background: 'rgba(151, 151, 151, 0.1)',
-                      padding: '10px 35px',
-                      borderRadius: '10px',
-                      border: '1px solid rgba(151, 151, 151, 0.2)',
-                      boxShadow: '0 10px 20px rgba(0,0,0,0.25)',
-                      textDecoration: 'none',
-
-                    }}
-                  >
-                    Project Report
-                  </Link>
-                </div>
-              )}
               {!isAuthenticated ? (
                 <Auth onAuthSuccess={handleAuthSuccess} />
               ) : (

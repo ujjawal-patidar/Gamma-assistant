@@ -158,7 +158,7 @@ function Auth({ onAuthSuccess }) {
 const styles = {
   root: {
     minHeight: '100vh',
-    background: '#0A0A0A',
+    background: '#FFFFFF',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -190,13 +190,13 @@ const styles = {
   card: {
     position: 'relative',
     zIndex: 1,
-    background: '#111111',
-    border: '1px solid rgba(255,107,0,0.2)',
+    background: '#FFFFFF',
+    border: '1px solid rgba(0,0,0,0.08)',
     borderRadius: '20px',
     padding: '40px',
     width: '100%',
     maxWidth: '420px',
-    boxShadow: '0 0 60px rgba(255,107,0,0.08), 0 24px 48px rgba(0,0,0,0.6)',
+    boxShadow: '0 24px 60px rgba(0,0,0,0.08)',
   },
   brandRow: {
     display: 'flex',
@@ -207,7 +207,7 @@ const styles = {
   brandName: {
     fontSize: '24px',
     fontWeight: '700',
-    color: '#FFFFFF',
+    color: '#111111',
     letterSpacing: '-0.5px',
     lineHeight: 1,
   },
@@ -227,7 +227,7 @@ const styles = {
   heading: {
     fontSize: '22px',
     fontWeight: '700',
-    color: '#FFFFFF',
+    color: '#111111',
     margin: '0 0 6px 0',
     letterSpacing: '-0.4px',
   },
@@ -265,11 +265,11 @@ const styles = {
   fieldGroup: { display: 'flex', flexDirection: 'column', gap: '6px' },
   label: { fontSize: '12px', fontWeight: '600', color: '#999', letterSpacing: '0.05em', textTransform: 'uppercase' },
   input: {
-    background: '#1A1A1A',
-    border: '1px solid rgba(255,255,255,0.08)',
+    background: '#F4F5F7',
+    border: '1px solid rgba(0,0,0,0.08)',
     borderRadius: '10px',
     padding: '12px 16px',
-    color: '#FFFFFF',
+    color: '#111111',
     fontSize: '14px',
     outline: 'none',
     transition: 'all 0.2s',
@@ -277,11 +277,11 @@ const styles = {
     boxSizing: 'border-box',
   },
   inputFocus: {
-    background: '#1A1A1A',
+    background: '#FFFFFF',
     border: '1px solid rgba(255,107,0,0.5)',
     borderRadius: '10px',
     padding: '12px 16px',
-    color: '#FFFFFF',
+    color: '#111111',
     fontSize: '14px',
     outline: 'none',
     transition: 'all 0.2s',
@@ -326,8 +326,8 @@ const styles = {
   spinner: {
     width: '14px',
     height: '14px',
-    border: '2px solid rgba(255,255,255,0.3)',
-    borderTopColor: '#fff',
+    border: '2px solid rgba(0,0,0,0.15)',
+    borderTopColor: '#111111',
     borderRadius: '50%',
     display: 'inline-block',
     animation: 'spin 0.7s linear infinite',
@@ -336,7 +336,7 @@ const styles = {
     marginTop: '24px',
     textAlign: 'center',
     fontSize: '13px',
-    color: '#666',
+    color: '#4B5563',
   },
   toggleLink: {
     color: '#FF6B00',

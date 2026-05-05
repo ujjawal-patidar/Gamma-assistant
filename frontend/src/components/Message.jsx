@@ -47,9 +47,9 @@ const styles = {
     flexShrink: 0,
     background: type === 'ai'
       ? 'linear-gradient(135deg, #FF6B00, #FF8C00)'
-      : 'rgba(255,255,255,0.08)',
-    color: '#fff',
-    border: type === 'ai' ? 'none' : '1px solid rgba(255,255,255,0.1)',
+      : '#E5E7EB',
+    color: type === 'ai' ? '#fff' : '#374151',
+    border: type === 'ai' ? 'none' : '1px solid rgba(0,0,0,0.08)',
     letterSpacing: '-0.5px',
   }),
   bubble: (sender) => ({
@@ -57,19 +57,19 @@ const styles = {
     padding: '12px 16px',
     borderRadius: sender === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
     background: sender === 'user'
-      ? 'linear-gradient(135deg, #FF6B00, #FF8000)'
-      : '#1C1C1C',
+      ? '#FFEDD5'
+      : '#FFFFFF',
     border: sender === 'user'
-      ? 'none'
-      : '1px solid rgba(255,255,255,0.07)',
+      ? '1px solid rgba(255,107,0,0.18)'
+      : '1px solid rgba(0,0,0,0.08)',
     boxShadow: sender === 'user'
-      ? '0 4px 16px rgba(255,107,0,0.25)'
-      : '0 2px 8px rgba(0,0,0,0.3)',
+      ? '0 4px 16px rgba(255,107,0,0.18)'
+      : '0 2px 8px rgba(0,0,0,0.08)',
   }),
   content: {
     fontSize: '14px',
     lineHeight: '1.65',
-    color: '#FFFFFF',
+    color: '#111111',
     whiteSpace: 'pre-wrap',
     wordBreak: 'break-word',
   },
@@ -78,8 +78,8 @@ const styles = {
     alignItems: 'center',
     gap: '5px',
     padding: '14px 18px',
-    background: '#1C1C1C',
-    border: '1px solid rgba(255,255,255,0.07)',
+    background: '#F4F5F7',
+    border: '1px solid rgba(0,0,0,0.08)',
     borderRadius: '16px 16px 16px 4px',
   },
   dot: {
